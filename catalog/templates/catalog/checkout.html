@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin đặt hàng</title>
+</head>
+
+<body>
+    <h1>Thông tin đặt hàng</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+        {{ form.as_p }}
+
+        <h2>
+            Tổng tiền:
+            {{ total|floatformat:0 }}
+            VND
+        </h2>
+
+        <button type="submit">
+            Tạo đơn hàng
+        </button>
+    </form>
+
+    <p>
+        <a href="{% url 'cart_detail' %}">
+            ← Quay lại giỏ hàng
+        </a>
+    </p>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt hàng thành công</title>
+</head>
+
+<body>
+    <h1>Đặt hàng thành công</h1>
+
+    <p>
+        Mã đơn hàng:
+        #{{ order.id }}
+    </p>
+
+    <p>
+        Người nhận:
+        {{ order.customer_name }}
+    </p>
+
+    <p>
+        Tổng tiền:
+        {{ order.total_amount|floatformat:0 }}
+        VND
+    </p>
+
+    <p>
+        Trạng thái:
+        {{ order.get_status_display }}
+    </p>
+
+    <a href="{% url 'product_list' %}">
+        Tiếp tục mua hàng
+    </a>
+</body>
+
+</html>

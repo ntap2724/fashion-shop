@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng</title>
+</head>
+
+<body>
+    <h1>Giỏ hàng</h1>
+
+    <p>
+        <a href="{% url 'product_list' %}">
+            ← Tiếp tục mua hàng
+        </a>
+    </p>
+
+    {% for item in items %}
+    <article>
+        <h2>{{ item.product.name }}</h2>
+
+        <p>
+            Đơn giá:
+            {{ item.product.price|floatformat:0 }}
+            VND
+        </p>
+
+        <p>
+            Số lượng:
+            {{ item.quantity }}
+        </p>
+
+        <p>
+            Thành tiền:
+            {{ item.subtotal|floatformat:0 }}
+            VND
+        </p>
+    </article>
+    {% empty %}
+    <p>Giỏ hàng đang trống.</p>
+    {% endfor %}
+
+    {% if items %}
+    <hr>
+
+    <h2>
+        Tổng tiền:
+        {{ total|floatformat:0 }}
+        VND
+    </h2>
+    <p>
+        <a href="{% url 'checkout' %}">
+            Tiến hành đặt hàng
+        </a>
+    </p>
+    {% endif %}
+</body>
+
+</html>

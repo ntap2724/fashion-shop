@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }}</title>
+</head>
+
+<body>
+    <p>
+        <a href="{% url 'product_list' %}">
+            ← Quay lại danh sách
+        </a>
+    </p>
+
+    <h1>{{ product.name }}</h1>
+
+    <p>{{ product.description }}</p>
+
+    <p>
+        Giá:
+        {{ product.price|floatformat:0 }}
+        VND
+    </p>
+
+    <p>
+        Còn lại: {{ product.stock_quantity }}
+    </p>
+
+    {% if product.stock_quantity > 0 %}
+    <form method="post" action="{% url 'add_to_cart' product.slug %}">
+        {% csrf_token %}
+
+        <button type="submit">
+            Thêm vào giỏ hàng
+        </button>
+    </form>
+    {% endif %}
+
+    <p>
+        Số sản phẩm trong giỏ:
+        {{ cart_count }}
+    </p>
+    <p>
+        <a href="{% url 'cart_detail' %}">
+            Xem giỏ hàng
+        </a>
+    </p>
+</body>
+
+</html>
